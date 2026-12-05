@@ -1,0 +1,36 @@
+{
+  "schema": "offline-demo-result/v1",
+  "counts": {
+    "EVIDENCED": 1,
+    "NEEDS_REVIEW": 2,
+    "REQUIRES_CONNECTION": 1
+  },
+  "runs": [
+    {
+      "id": "cached-local",
+      "result": "EVIDENCED",
+      "reasons": []
+    },
+    {
+      "id": "remote-rewrite",
+      "result": "REQUIRES_CONNECTION",
+      "reasons": [
+        "connection_step:rewrite"
+      ]
+    },
+    {
+      "id": "missing-step",
+      "result": "NEEDS_REVIEW",
+      "reasons": [
+        "missing_step:generate"
+      ]
+    },
+    {
+      "id": "empty-result",
+      "result": "NEEDS_REVIEW",
+      "reasons": [
+        "response:empty"
+      ]
+    }
+  ]
+}

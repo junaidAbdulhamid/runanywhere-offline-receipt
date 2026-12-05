@@ -1,0 +1,53 @@
+{
+  "schema": "offline-demo-receipt/v1",
+  "runs": [
+    {
+      "id": "cached-local",
+      "selected_model": "fixture-text",
+      "session": "offline",
+      "cached_model_before_demo": "fixture-text",
+      "steps": [
+        {"stage": "load", "location": "local", "model": "fixture-text"},
+        {"stage": "generate", "location": "local", "model": "fixture-text"},
+        {"stage": "render", "location": "local", "model": null}
+      ],
+      "response": "usable"
+    },
+    {
+      "id": "remote-rewrite",
+      "selected_model": "fixture-text",
+      "session": "offline",
+      "cached_model_before_demo": "fixture-text",
+      "steps": [
+        {"stage": "load", "location": "local", "model": "fixture-text"},
+        {"stage": "generate", "location": "local", "model": "fixture-text"},
+        {"stage": "rewrite", "location": "requires_connection", "model": null},
+        {"stage": "render", "location": "local", "model": null}
+      ],
+      "response": "usable"
+    },
+    {
+      "id": "missing-step",
+      "selected_model": "fixture-text",
+      "session": "offline",
+      "cached_model_before_demo": "fixture-text",
+      "steps": [
+        {"stage": "load", "location": "local", "model": "fixture-text"},
+        {"stage": "render", "location": "local", "model": null}
+      ],
+      "response": "usable"
+    },
+    {
+      "id": "empty-result",
+      "selected_model": "fixture-text",
+      "session": "offline",
+      "cached_model_before_demo": "fixture-text",
+      "steps": [
+        {"stage": "load", "location": "local", "model": "fixture-text"},
+        {"stage": "generate", "location": "local", "model": "fixture-text"},
+        {"stage": "render", "location": "local", "model": null}
+      ],
+      "response": "empty"
+    }
+  ]
+}
